@@ -22,5 +22,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ENTROPY_BLOCK.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ENTROPY_GENERATOR.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ENTROPY_GENERATOR.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ENTROPY_STORAGE.get());
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.ENTROPY_STORAGE.get());
     }
 }

@@ -30,6 +30,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         //dropSelf(ModBlocks.ENTROPY_BLOCK.get());
         add(ModBlocks.ENTROPY_BLOCK.get(), block -> createOresDrops(ModBlocks.ENTROPY_BLOCK.get(), ModItems.ENTROPY.get(), 2, 7));
         dropSelf(ModBlocks.ENTROPY_GENERATOR.get());
+        dropSelf(ModBlocks.ENTROPY_STORAGE.get());
     }
 
     protected LootTable.Builder createOresDrops(Block block, Item item, float min, float max) {

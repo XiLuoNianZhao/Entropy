@@ -17,6 +17,17 @@ public class ModItemModelsProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         basicItem(ModItems.ENTROPY.get());
+        basicItem(ModItems.HALO.get());
+        basicItem(ModItems.STORAGE_CAPACITY_UPGRADE_1.get());
+        basicItem(ModItems.STORAGE_CAPACITY_UPGRADE_2.get());
+        basicItem(ModItems.STORAGE_CAPACITY_UPGRADE_3.get());
+        basicItem(ModItems.STORAGE_CAPACITY_UPGRADE_4.get());
+        basicItem(ModItems.STORAGE_CAPACITY_UPGRADE_5.get());
+        basicItem(ModItems.STORAGE_SLOT_UPGRADE_1.get());
+        basicItem(ModItems.STORAGE_SLOT_UPGRADE_2.get());
+        basicItem(ModItems.STORAGE_SLOT_UPGRADE_3.get());
+        basicItem(ModItems.STORAGE_SLOT_UPGRADE_4.get());
+        basicItem(ModItems.STORAGE_SLOT_UPGRADE_5.get());
     }
     
     @Override

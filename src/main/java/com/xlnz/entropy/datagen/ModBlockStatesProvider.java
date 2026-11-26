@@ -15,5 +15,6 @@ public class ModBlockStatesProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         simpleBlockWithItem(ModBlocks.ENTROPY_BLOCK.get(), cubeAll(ModBlocks.ENTROPY_BLOCK.get()));
         simpleBlockWithItem(ModBlocks.ENTROPY_GENERATOR.get(), cubeAll(ModBlocks.ENTROPY_GENERATOR.get()));
+        simpleBlockWithItem(ModBlocks.ENTROPY_STORAGE.get(), cubeAll(ModBlocks.ENTROPY_STORAGE.get()));
     }
 }

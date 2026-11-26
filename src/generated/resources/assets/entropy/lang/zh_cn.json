@@ -2,5 +2,16 @@
   "block.entropy.entropy_block": "熵立方",
   "block.entropy.entropy_generator": "熵发生器",
   "item.entropy.entropy": "熵",
+  "item.entropy.halo": "熵环",
+  "item.entropy.upgrade.storage_capacity_upgrade_1": "初级数量升级",
+  "item.entropy.upgrade.storage_capacity_upgrade_2": "中级数量升级",
+  "item.entropy.upgrade.storage_capacity_upgrade_3": "高级数量升级",
+  "item.entropy.upgrade.storage_capacity_upgrade_4": "超级数量升级",
+  "item.entropy.upgrade.storage_capacity_upgrade_5": "终极数量升级",
+  "item.entropy.upgrade.storage_slot_upgrade_1": "初级槽位升级",
+  "item.entropy.upgrade.storage_slot_upgrade_2": "中级槽位升级",
+  "item.entropy.upgrade.storage_slot_upgrade_3": "高级槽位升级",
+  "item.entropy.upgrade.storage_slot_upgrade_4": "超级槽位升级",
+  "item.entropy.upgrade.storage_slot_upgrade_5": "终极槽位升级",
   "itemGroup.entropy_tab": "熵"
 }

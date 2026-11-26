@@ -1,6 +1,8 @@
 package com.xlnz.entropy.block;
 
 import com.xlnz.entropy.Entropy;
+import com.xlnz.entropy.block.custom.EntropyGeneratorBlock;
+import com.xlnz.entropy.block.custom.EntropyStorageBlock;
 import com.xlnz.entropy.item.ModItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -10,6 +12,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 public class ModBlocks {
@@ -17,19 +20,30 @@ public class ModBlocks {
     
     public static final DeferredBlock<Block> ENTROPY_BLOCK = registerBlocks("entropy_block",
             () -> new Block(BlockBehaviour.Properties.of().strength(1.5F).requiresCorrectToolForDrops()));
-
-    // 熵发生器：此前只有 EntropyGeneratorBlock 这个类，从未注册进游戏，所以放置不出来。
-    // 属性暂与 entropy_block 保持一致；以后调硬度/抗爆/音效只改这一行。
+    
     public static final DeferredBlock<EntropyGeneratorBlock> ENTROPY_GENERATOR = registerBlocks("entropy_generator",
             () -> new EntropyGeneratorBlock(BlockBehaviour.Properties.of().strength(1.5F).requiresCorrectToolForDrops()));
     
-    private static <T extends Block> void registerBlockItems(String name, DeferredBlock<T> block) {
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-    }
+    public static final DeferredBlock<EntropyStorageBlock> ENTROPY_STORAGE = registerBlocks("entropy_storage",
+            () -> new EntropyStorageBlock(BlockBehaviour.Properties.of().strength(1.5F).requiresCorrectToolForDrops()),
+            BlockItem::new,
+            new Item.Properties().stacksTo(1));
+    
     
     private static <T extends Block> DeferredBlock<T> registerBlocks(String name, Supplier<T> block) {
+        return registerBlocks(name, block, BlockItem::new);
+    }
+
+    private static <T extends Block> DeferredBlock<T> registerBlocks(String name, Supplier<T> block,
+                                                                     BiFunction<Block, Item.Properties, ? extends BlockItem> itemFactory) {
+        return registerBlocks(name, block, itemFactory, new Item.Properties());
+    }
+    
+    private static <T extends Block> DeferredBlock<T> registerBlocks(String name, Supplier<T> block,
+                                                                     BiFunction<Block, Item.Properties, ? extends BlockItem> itemFactory,
+                                                                     Item.Properties itemProperties) {
         DeferredBlock<T> blocks = BLOCKS.register(name, block);
-        registerBlockItems(name, blocks);
+        ModItems.ITEMS.register(name, () -> itemFactory.apply(blocks.get(), itemProperties));
         return blocks;
     }
     

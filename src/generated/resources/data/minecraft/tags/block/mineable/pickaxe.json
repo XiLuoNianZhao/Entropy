@@ -1,6 +1,7 @@
 {
   "values": [
     "entropy:entropy_block",
-    "entropy:entropy_generator"
+    "entropy:entropy_generator",
+    "entropy:entropy_storage"
   ]
 }
