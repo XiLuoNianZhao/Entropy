@@ -19,7 +19,7 @@ public class EntropyTooltips {
         if(value <= 0.0) {
             return;
         }
-        Component line = Component.literal("熵值: " + format(value)).withColor(0x406dbc);
+        Component line = Component.translatable("tooltip.entropy.items1", format(value)).withColor(0x406dbc);
         List<Component> tooltip = event.getToolTip();
         tooltip.add(componentsStart(tooltip), line);
     }
