@@ -28,6 +28,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.HALO.get(), "熵环");
         add(ModBlocks.ENTROPY_BLOCK.get(), "熵立方");
         add(ModBlocks.ENTROPY_GENERATOR.get(), "熵发生器");
+        add(ModBlocks.ENTROPY_STORAGE.get(), "熵存储器");
         add("itemGroup.entropy_tab", "熵");
         add("key.categories.entropy", "熵");
         add("key.entropy.annihilate", "熵灭");
@@ -51,5 +52,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.entropy.halo.line11", "徒手将世界上的任何方块以原本的样子摘取");
         add("tooltip.entropy.halo.line12", "极端的科技，极端的数值");
         add("tooltip.entropy.halo.line13", "然而却只是它运转时的副产物");
+        add("tooltip.entropy.items1", "熵值: %s");
+        add("tooltip.entropy.items2", "数量: %s");
+        add("container.entropy.storage", "熵存储器");
     }
 }
