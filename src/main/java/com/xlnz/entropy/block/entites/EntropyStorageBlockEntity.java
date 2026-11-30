@@ -131,7 +131,7 @@ public class EntropyStorageBlockEntity extends BlockEntity implements MenuProvid
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("熵存储器");
+        return Component.translatable("container.entropy.storage");
     }
 
     @Override
