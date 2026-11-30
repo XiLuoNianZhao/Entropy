@@ -1,6 +1,8 @@
 {
   "block.entropy.entropy_block": "Entropy Cube",
   "block.entropy.entropy_generator": "Entropy Generator",
+  "block.entropy.entropy_storage": "Entropy Storage",
+  "container.entropy.storage": "Entropy Storage",
   "item.entropy.entropy": "Entropy",
   "item.entropy.halo": "Entropy Halo",
   "item.entropy.upgrade.storage_capacity_upgrade_1": "Basic Capacity Upgrade",
@@ -35,5 +37,7 @@
   "tooltip.entropy.halo.msg2": "When you have crossed the heat death, you will know eternity in an instant",
   "tooltip.entropy.halo.msg3": "Hold Shift to unfold its authority",
   "tooltip.entropy.halo.noactive": "Dormant — right-click in hand to awaken",
-  "tooltip.entropy.halo.notice": "It cannot be deactivated"
+  "tooltip.entropy.halo.notice": "It cannot be deactivated",
+  "tooltip.entropy.items1": "Entropy: %s",
+  "tooltip.entropy.items2": "Count: %s"
 }
