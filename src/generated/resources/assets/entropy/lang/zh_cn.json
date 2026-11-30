@@ -1,6 +1,8 @@
 {
   "block.entropy.entropy_block": "熵立方",
   "block.entropy.entropy_generator": "熵发生器",
+  "block.entropy.entropy_storage": "熵存储器",
+  "container.entropy.storage": "熵存储器",
   "item.entropy.entropy": "熵",
   "item.entropy.halo": "熵环",
   "item.entropy.upgrade.storage_capacity_upgrade_1": "初级数量升级",
@@ -35,5 +37,7 @@
   "tooltip.entropy.halo.msg2": "当你跨越了热寂，便知晓永恒的一瞬",
   "tooltip.entropy.halo.msg3": "按下Shift键以展开权能",
   "tooltip.entropy.halo.noactive": "尚未激活 —— 手持右键唤醒",
-  "tooltip.entropy.halo.notice": "激活后无法关闭"
+  "tooltip.entropy.halo.notice": "激活后无法关闭",
+  "tooltip.entropy.items1": "熵值: %s",
+  "tooltip.entropy.items2": "数量: %s"
 }
