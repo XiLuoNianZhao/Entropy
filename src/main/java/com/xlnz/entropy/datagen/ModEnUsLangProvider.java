@@ -28,6 +28,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.HALO.get(), "Entropy Halo");
         add(ModBlocks.ENTROPY_BLOCK.get(), "Entropy Cube");
         add(ModBlocks.ENTROPY_GENERATOR.get(), "Entropy Generator");
+        add(ModBlocks.ENTROPY_STORAGE.get(), "Entropy Storage");
         add("itemGroup.entropy_tab", "Entropy");
         add("key.categories.entropy", "Entropy");
         add("key.entropy.annihilate", "Annihilate");
@@ -51,5 +52,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.entropy.halo.line11", "Pluck any block from the world with your bare hands, in its original form");
         add("tooltip.entropy.halo.line12", "Extreme technology, extreme numbers");
         add("tooltip.entropy.halo.line13", "Yet merely a by-product of its operation");
+        add("tooltip.entropy.items1", "Entropy: %s");
+        add("tooltip.entropy.items2", "Count: %s");
+        add("container.entropy.storage", "Entropy Storage");
     }
 }
