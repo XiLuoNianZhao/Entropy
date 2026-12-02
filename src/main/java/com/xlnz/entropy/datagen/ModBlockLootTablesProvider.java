@@ -13,7 +13,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
@@ -27,17 +26,17 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        //dropSelf(ModBlocks.ENTROPY_BLOCK.get());
         add(ModBlocks.ENTROPY_BLOCK.get(), block -> createOresDrops(ModBlocks.ENTROPY_BLOCK.get(), ModItems.ENTROPY.get(), 2, 7));
         dropSelf(ModBlocks.ENTROPY_GENERATOR.get());
         dropSelf(ModBlocks.ENTROPY_STORAGE.get());
+        dropSelf(ModBlocks.ENTROPY_DISSOLVER.get());
     }
 
     protected LootTable.Builder createOresDrops(Block block, Item item, float min, float max) {
         HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return this.createSilkTouchDispatchTable(
                 block,
-                (LootPoolEntryContainer.Builder<?>)this.applyExplosionDecay(
+                this.applyExplosionDecay(
                         block,
                         LootItem.lootTableItem(item)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)))
