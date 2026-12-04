@@ -3,8 +3,13 @@ package com.xlnz.entropy;
 import com.mojang.logging.LogUtils;
 import com.xlnz.entropy.block.ModBlockEntities;
 import com.xlnz.entropy.block.ModBlocks;
+import com.xlnz.entropy.client.render.RingRenderLayer;
+import com.xlnz.entropy.entropy.EntropyDissolution;
+import com.xlnz.entropy.entropy.HaloAbilities;
 import com.xlnz.entropy.item.ModCreativeModeTabs;
 import com.xlnz.entropy.item.ModItems;
+import com.xlnz.entropy.menu.ModMenus;
+import com.xlnz.entropy.network.ModNetwork;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
@@ -37,10 +42,17 @@ public class Entropy {
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
+        ModComponents.register(modEventBus);
+        ModMenus.register(modEventBus);
+        // 注册自定义网络包（数量同步）
+        modEventBus.addListener(ModNetwork::register);
+        RingRenderLayer.register(modEventBus);
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (Entropy) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(HaloAbilities.class);
+        NeoForge.EVENT_BUS.addListener(EntropyDissolution::onAddReloadListener);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
