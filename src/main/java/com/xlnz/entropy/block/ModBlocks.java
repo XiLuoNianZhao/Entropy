@@ -1,6 +1,7 @@
 package com.xlnz.entropy.block;
 
 import com.xlnz.entropy.Entropy;
+import com.xlnz.entropy.block.custom.EntropyDissolverBlock;
 import com.xlnz.entropy.block.custom.EntropyGeneratorBlock;
 import com.xlnz.entropy.block.custom.EntropyStorageBlock;
 import com.xlnz.entropy.item.ModItems;
@@ -28,6 +29,9 @@ public class ModBlocks {
             () -> new EntropyStorageBlock(BlockBehaviour.Properties.of().strength(1.5F).requiresCorrectToolForDrops()),
             BlockItem::new,
             new Item.Properties().stacksTo(1));
+
+    public static final DeferredBlock<EntropyDissolverBlock> ENTROPY_DISSOLVER = registerBlocks("entropy_dissolver",
+            () -> new EntropyDissolverBlock(BlockBehaviour.Properties.of().strength(1.5F).requiresCorrectToolForDrops()));
     
     
     private static <T extends Block> DeferredBlock<T> registerBlocks(String name, Supplier<T> block) {
